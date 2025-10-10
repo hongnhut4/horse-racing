@@ -1,0 +1,318 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles for horse racing game */
+@layer components {
+  .horse-icon {
+    @apply w-6 h-6 rounded-full border-2 border-white shadow-lg;
+  }
+
+  .race-lane {
+    @apply relative border-t-2 border-dashed border-gray-400;
+  }
+
+  .finish-line {
+    @apply w-1 h-8 bg-red-500 shadow-lg;
+  }
+
+  .lane-number {
+    @apply w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center text-sm font-bold shadow-md;
+  }
+}
+
+/* Custom animations */
+@layer utilities {
+  .animate-horse-run {
+    animation: horseRun 3s ease-in-out;
+  }
+
+  .animate-race-finish {
+    animation: raceFinish 0.5s ease-out;
+  }
+}
+
+/* src/style.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .force-animation {
+    animation-play-state: running !important;
+    -webkit-animation-play-state: running !important;
+  }
+
+  .horse-gif {
+    will-change: transform;
+  }
+
+  /* Mobile optimizations */
+  @media (max-width: 640px) {
+    .mobile-scroll {
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.race-result-modal {
+  animation: slideInUp 0.3s ease-out;
+}
+
+/* THÊM: Lane background animation khi ngựa chạy */
+.race-lane-bg {
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    #f3f4f6 0%,
+    #e5e7eb 25%,
+    #f3f4f6 50%,
+    #e5e7eb 75%,
+    #f3f4f6 100%
+  );
+  background-size: 20px 100%;
+  transition: all 0.3s ease;
+}
+
+.race-lane-bg.racing {
+  background: linear-gradient(
+    90deg,
+    #dbeafe 0%,
+    #bfdbfe 25%,
+    #dbeafe 50%,
+    #bfdbfe 75%,
+    #dbeafe 100%
+  );
+  background-size: 20px 100%;
+  animation: track-move 1.2s linear infinite;
+}
+
+@keyframes track-move {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 20px 0;
+  }
+}
+
+/* Speed lines animation */
+.speed-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.speed-line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+  animation: speed-line-move 0.6s linear infinite;
+}
+
+@keyframes speed-line-move {
+  0% {
+    left: -100%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+/* Dust particles animation */
+.dust-trail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dust-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fbbf24;
+  border-radius: 50%;
+  animation: dust-float 0.8s ease-out infinite;
+}
+
+@keyframes dust-float {
+  0% {
+    opacity: 0.8;
+    transform: translateY(0) scale(0.5);
+  }
+  50% {
+    opacity: 0.4;
+    transform: translateY(-8px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) scale(1.5);
+  }
+}
+
+/* Pause animation */
+.horse-gif.paused {
+  animation-play-state: paused !important;
+  -webkit-animation-play-state: paused !important;
+}
+
+/* Pause indicator */
+.pause-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 193, 7, 0.9);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  z-index: 30;
+}
+
+/* Position badges */
+.position-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  color: white;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 30;
+}
+
+.position-badge.first {
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  color: #8b4513;
+}
+
+.position-badge.second {
+  background: linear-gradient(135deg, #c0c0c0, #e5e5e5);
+  color: #4a4a4a;
+}
+
+.position-badge.third {
+  background: linear-gradient(135deg, #cd7f32, #daa520);
+  color: white;
+}
+
+/* Animation for position badge */
+@keyframes badge-appear {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.position-badge.animate {
+  animation: badge-appear 0.5s ease-out;
+}
+
+/* Horse finished effect */
+.horse-finished {
+  animation: finish-celebration 0.8s ease-out;
+}
+
+@keyframes finish-celebration {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Confetti effect for winner */
+@keyframes confetti {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.confetti {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #ffd700;
+  animation: confetti 1s ease-out forwards;
+}
+
+/* Position display - căn giữa hoàn hảo */
+.position-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.position-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  line-height: 1;
+}
+
+/* Đảm bảo tất cả lanes có cùng chiều cao */
+.race-lane {
+  min-height: 64px; /* 16 * 4 = 64px */
+}
+
+@media (min-width: 640px) {
+  .race-lane {
+    min-height: 80px; /* 20 * 4 = 80px */
+  }
+}
